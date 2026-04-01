@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Atelier | Table Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#3f484c",
+              "secondary-fixed": "#d4e6e9",
+              "secondary-fixed-dim": "#b9cacd",
+              "surface-container-low": "#f2f4f4",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#84d4d3",
+              "surface-tint": "#18667d",
+              "on-primary-container": "#8fd2ec",
+              "background": "#f8faf9",
+              "secondary": "#516164",
+              "on-surface": "#191c1c",
+              "tertiary": "#004545",
+              "primary-fixed": "#b7eaff",
+              "surface-variant": "#e1e3e2",
+              "inverse-surface": "#2e3131",
+              "on-tertiary-container": "#86d6d5",
+              "on-secondary-container": "#57676a",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#8dd0e9",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#002020",
+              "outline": "#70787d",
+              "inverse-primary": "#8dd0e9",
+              "surface-container": "#eceeee",
+              "on-secondary-fixed": "#0e1e21",
+              "surface-dim": "#d8dada",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#005e5e",
+              "on-background": "#191c1c",
+              "secondary-container": "#d4e6e9",
+              "surface-bright": "#f8faf9",
+              "primary": "#004354",
+              "on-secondary-fixed-variant": "#3a494c",
+              "inverse-on-surface": "#eff1f1",
+              "tertiary-fixed": "#a0f0f0",
+              "primary-container": "#005c72",
+              "outline-variant": "#bfc8cc",
+              "on-primary-fixed": "#001f28",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e2",
+              "on-primary-fixed-variant": "#004e61",
+              "surface-container-high": "#e7e8e8",
+              "on-tertiary-fixed-variant": "#004f4f",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "surface": "#f8faf9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .floor-grid {
+            background-image: radial-gradient(#bfc8cc 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-slate-50 dark:bg-slate-900 flex justify-between items-center px-6 py-4 w-full z-40">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Professional portrait of a restaurant manager in a clean white shirt with soft studio lighting and a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwAkQyWCe3gs5KGLG0f1A0G4QUvO3uNKMe1O4kajC9RJFWGFIbT_7jGQ9sSdlv60lFnE-GQoS1imKOa7dAT62OWI3xwan7R9Zlrn3_Uv5JA4ShbnWIRRBKlv8Kv-rYQGWeB6zwtC6jwHkyHgmlmVdcGWQpH7gu0fLcIGZFzLJh6IUXpNZRAIne6huuwK8--jCWWOrGpAD9TZvbEVujoZE2iQyQ7dxlMJExC6KgUQfU_TYEupgED3RwhZHHmWJEPMRLyawq9VRcA4WW"/>
+</div>
+<h1 class="text-teal-900 dark:text-teal-100 font-manrope font-extrabold text-xl">The Kinetic Atelier</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors text-teal-900 dark:text-teal-100 active:opacity-80 scale-95 duration-100">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors text-teal-900 dark:text-teal-100 active:opacity-80 scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex min-h-[calc(100vh-144px)]">
+<!-- Sidebar Navigation (NavigationDrawer) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-72 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-lg flex-col pt-8 z-30 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-out">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-teal-900 dark:text-teal-100 font-bold font-headline">Admin Panel</span>
+</div>
+<p class="text-xs text-on-surface-variant font-label">Main Floor • v2.4.1</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-700 text-white rounded-lg mx-2 my-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 mx-2 my-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter font-medium text-sm">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 mx-2 my-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 mx-2 my-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">print</span>
+<span class="font-inter font-medium text-sm">Hardware</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant/20">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 mx-2 my-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter font-medium text-sm">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 md:ml-72 pb-24 px-6 pt-6">
+<!-- Floor Zone Filters & Status Legend -->
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
+<div class="flex items-center p-1 bg-surface-container-low rounded-full">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label text-sm font-bold shadow-md">Main</button>
+<button class="px-6 py-2 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors font-label text-sm font-medium">Bar</button>
+<button class="px-6 py-2 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors font-label text-sm font-medium">Patio</button>
+</div>
+<div class="flex flex-wrap gap-4 items-center px-4 py-2 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-label font-semibold text-on-surface-variant">Available</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-rose-500"></span>
+<span class="text-xs font-label font-semibold text-on-surface-variant">Occupied</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-amber-400"></span>
+<span class="text-xs font-label font-semibold text-on-surface-variant">Billing</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-sky-500"></span>
+<span class="text-xs font-label font-semibold text-on-surface-variant">Reserved</span>
+</div>
+</div>
+</div>
+<!-- Floor Plan Canvas -->
+<div class="relative w-full h-[600px] bg-surface-container rounded-3xl floor-grid overflow-hidden border border-outline-variant/20">
+<!-- Table Elements (Asymmetric Architectural Layout) -->
+<!-- Table 01 - Occupied -->
+<div class="absolute top-12 left-12 group cursor-pointer">
+<div class="w-32 h-32 rounded-xl bg-surface-container-lowest shadow-lg border-2 border-rose-500 flex flex-col items-center justify-center p-4 transition-transform active:scale-95">
+<span class="absolute -top-3 -right-3 bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Occupied</span>
+<h3 class="text-2xl font-headline font-extrabold text-primary">01</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-xs font-label font-bold">4/4</span>
+</div>
+<p class="text-sm font-headline font-bold text-rose-600">$184.50</p>
+</div>
+</div>
+<!-- Table 04 - Available -->
+<div class="absolute top-12 left-64 group cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-surface-container-lowest shadow-md border-2 border-emerald-500 flex flex-col items-center justify-center p-4 transition-transform active:scale-95">
+<h3 class="text-2xl font-headline font-extrabold text-primary">04</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="text-xs font-label font-bold">2 Cap</span>
+</div>
+<p class="text-xs font-label text-emerald-600 font-bold uppercase mt-1">Ready</p>
+</div>
+</div>
+<!-- Table 07 - Billing -->
+<div class="absolute top-12 right-12 group cursor-pointer">
+<div class="w-48 h-32 rounded-xl bg-surface-container-lowest shadow-lg border-2 border-amber-400 flex flex-col items-center justify-center p-4 transition-transform active:scale-95">
+<span class="absolute -top-3 left-4 bg-amber-400 text-on-surface text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">Billing</span>
+<h3 class="text-2xl font-headline font-extrabold text-primary">07</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-xs font-label font-bold">6/8</span>
+</div>
+<p class="text-lg font-headline font-bold text-amber-600">$412.00</p>
+</div>
+</div>
+<!-- Table 02 - Reserved -->
+<div class="absolute bottom-40 left-12 group cursor-pointer">
+<div class="w-48 h-24 rounded-xl bg-surface-container-lowest shadow-md border-2 border-sky-500 flex flex-col items-center justify-center p-4 transition-transform active:scale-95">
+<h3 class="text-xl font-headline font-extrabold text-primary">02</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-xs font-label font-bold">Res: 19:30</span>
+</div>
+</div>
+</div>
+<!-- Table 05 - Occupied -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
+<div class="w-40 h-40 rounded-full bg-surface-container-lowest shadow-2xl border-4 border-rose-500 flex flex-col items-center justify-center p-4 transition-transform active:scale-95 ring-8 ring-rose-500/10">
+<h3 class="text-3xl font-headline font-extrabold text-primary tracking-tighter">VIP</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-xs font-label font-bold">8/10</span>
+</div>
+<p class="text-xl font-headline font-extrabold text-rose-600">$842.25</p>
+</div>
+</div>
+<!-- Table 09 - Available -->
+<div class="absolute bottom-12 right-12 group cursor-pointer">
+<div class="w-32 h-32 rounded-xl bg-surface-container-lowest shadow-md border-2 border-emerald-500 flex flex-col items-center justify-center p-4 transition-transform active:scale-95">
+<h3 class="text-2xl font-headline font-extrabold text-primary">09</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="text-xs font-label font-bold">4 Cap</span>
+</div>
+</div>
+</div>
+<!-- Architectural Overlay (Walls/Windows) -->
+<div class="absolute bottom-0 left-0 w-full h-4 bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] uppercase font-bold tracking-[0.3em] text-outline">South Window Terrace</span>
+</div>
+</div>
+<!-- Floating Quick Stats -->
+<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between border border-outline-variant/10">
+<div>
+<p class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Turnover Rate</p>
+<h4 class="text-2xl font-headline font-extrabold text-primary">1.4 <span class="text-sm font-medium">hr/avg</span></h4>
+</div>
+<span class="material-symbols-outlined text-teal-600 bg-teal-50 p-3 rounded-xl">update</span>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between border border-outline-variant/10">
+<div>
+<p class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Active Tables</p>
+<h4 class="text-2xl font-headline font-extrabold text-primary">12 <span class="text-sm font-medium text-on-surface-variant">/ 24</span></h4>
+</div>
+<span class="material-symbols-outlined text-rose-600 bg-rose-50 p-3 rounded-xl">restaurant</span>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between border border-outline-variant/10">
+<div>
+<p class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Live Revenue</p>
+<h4 class="text-2xl font-headline font-extrabold text-primary">$4,120</h4>
+</div>
+<span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-3 rounded-xl">payments</span>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between border border-outline-variant/10">
+<div>
+<p class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Waitlist</p>
+<h4 class="text-2xl font-headline font-extrabold text-primary">4 <span class="text-sm font-medium text-on-surface-variant">Parties</span></h4>
+</div>
+<span class="material-symbols-outlined text-sky-600 bg-sky-50 p-3 rounded-xl">group_add</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-white dark:bg-slate-950 z-50 rounded-t-xl shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-900 dark:text-teal-100 rounded-xl px-3 py-1.5 transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-teal-600 transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined">table_restaurant</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider mt-1">Tables</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-teal-600 transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider mt-1">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-teal-600 transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider mt-1">Staff</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-teal-600 transition-all duration-200 transform active:scale-90" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider mt-1">Invoices</span>
+</a>
+</nav>
+<!-- FAB Action (Contextual Table Management) -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-16 h-16 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

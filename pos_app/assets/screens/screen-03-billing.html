@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Atelier - Billing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#3f484c",
+              "secondary-fixed": "#d4e6e9",
+              "secondary-fixed-dim": "#b9cacd",
+              "surface-container-low": "#f2f4f4",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#84d4d3",
+              "surface-tint": "#18667d",
+              "on-primary-container": "#8fd2ec",
+              "background": "#f8faf9",
+              "secondary": "#516164",
+              "on-surface": "#191c1c",
+              "tertiary": "#004545",
+              "primary-fixed": "#b7eaff",
+              "surface-variant": "#e1e3e2",
+              "inverse-surface": "#2e3131",
+              "on-tertiary-container": "#86d6d5",
+              "on-secondary-container": "#57676a",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#8dd0e9",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#002020",
+              "outline": "#70787d",
+              "inverse-primary": "#8dd0e9",
+              "surface-container": "#eceeee",
+              "on-secondary-fixed": "#0e1e21",
+              "surface-dim": "#d8dada",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#005e5e",
+              "on-background": "#191c1c",
+              "secondary-container": "#d4e6e9",
+              "surface-bright": "#f8faf9",
+              "primary": "#004354",
+              "on-secondary-fixed-variant": "#3a494c",
+              "inverse-on-surface": "#eff1f1",
+              "tertiary-fixed": "#a0f0f0",
+              "primary-container": "#005c72",
+              "outline-variant": "#bfc8cc",
+              "on-primary-fixed": "#001f28",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e2",
+              "on-primary-fixed-variant": "#004e61",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "surface": "#f8faf9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(16px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-slate-50 dark:bg-slate-900 z-50">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional male headshot for user profile avatar with soft studio lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpazCC9Jr3KLFeiy1n-ZWC1IvswXjuVX9YC8Zw0P3nF5scAuogACWKuDBRGnX7nFiWH2eq_1G3uoxpLIx0YzZB3bk1BdmM1nQMr2nOWfAyoSiKExb7QAodI55IrMG67YNYym7Y701drt4OlDnZlmQTWZQ7FFbTarFa5YZgWgTHELXbh-zJ9JT2yDxt3Q0Eaiva0FBMBlothrm2sP3L4--0FfgRVi0PUWquunxPAdq2aU7Gk9Jt5swmpjc2Rms2g2XJGx15mgCm7GVn"/>
+</div>
+<h1 class="text-teal-900 dark:text-teal-100 font-manrope font-extrabold text-xl tracking-tight">The Kinetic Atelier</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<span class="text-teal-700 dark:text-teal-300 font-inter font-semibold text-sm cursor-pointer transition-colors">Dashboard</span>
+<span class="text-slate-500 dark:text-slate-400 font-inter font-semibold text-sm cursor-pointer hover:bg-slate-200/50 transition-colors">Tables</span>
+<span class="text-slate-500 dark:text-slate-400 font-inter font-semibold text-sm cursor-pointer hover:bg-slate-200/50 transition-colors">Sales</span>
+</nav>
+<button class="text-teal-900 dark:text-teal-100 material-symbols-outlined hover:bg-slate-200/50 p-2 rounded-full transition-colors active:scale-95">search</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 md:flex md:gap-8 min-h-[calc(100vh-160px)]">
+<!-- Left Column: Itemized List -->
+<section class="flex-1 space-y-6">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">Invoice #8842</h2>
+<p class="font-label text-on-surface-variant text-sm">Table 14 • Server: Alex • Oct 24, 12:44 PM</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low text-on-secondary-container font-semibold text-sm hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">print</span> Print
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low text-on-secondary-container font-semibold text-sm hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">mail</span> Email
+                    </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="grid grid-cols-12 pb-4 font-headline font-bold text-on-surface-variant border-b border-outline-variant/20 uppercase tracking-widest text-xs">
+<div class="col-span-6">Item Description</div>
+<div class="col-span-2 text-center">Qty</div>
+<div class="col-span-2 text-right">Price</div>
+<div class="col-span-2 text-right">Total</div>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Item 1 -->
+<div class="grid grid-cols-12 py-5 items-center">
+<div class="col-span-6">
+<p class="font-headline font-bold text-on-surface">Artisan Sourdough Toast</p>
+<p class="font-label text-xs text-on-surface-variant italic">Side: Cultured Butter, Sea Salt</p>
+</div>
+<div class="col-span-2 text-center font-body text-primary font-semibold">02</div>
+<div class="col-span-2 text-right font-body text-on-surface-variant">$12.00</div>
+<div class="col-span-2 text-right font-headline font-bold text-primary">$24.00</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-12 py-5 items-center">
+<div class="col-span-6">
+<p class="font-headline font-bold text-on-surface">Kinetic Roasted Duck</p>
+<p class="font-label text-xs text-on-surface-variant italic">Glaze: Blood Orange &amp; Thyme</p>
+</div>
+<div class="col-span-2 text-center font-body text-primary font-semibold">01</div>
+<div class="col-span-2 text-right font-body text-on-surface-variant">$38.50</div>
+<div class="col-span-2 text-right font-headline font-bold text-primary">$38.50</div>
+</div>
+<!-- Item 3 -->
+<div class="grid grid-cols-12 py-5 items-center">
+<div class="col-span-6">
+<p class="font-headline font-bold text-on-surface">Heritage Heirloom Salad</p>
+</div>
+<div class="col-span-2 text-center font-body text-primary font-semibold">01</div>
+<div class="col-span-2 text-right font-body text-on-surface-variant">$16.00</div>
+<div class="col-span-2 text-right font-headline font-bold text-primary">$16.00</div>
+</div>
+<!-- Item 4 -->
+<div class="grid grid-cols-12 py-5 items-center">
+<div class="col-span-6">
+<p class="font-headline font-bold text-on-surface">Pét-Nat Sparkling Wine</p>
+<p class="font-label text-xs text-on-surface-variant italic">2021 Loire Valley</p>
+</div>
+<div class="col-span-2 text-center font-body text-primary font-semibold">02</div>
+<div class="col-span-2 text-right font-body text-on-surface-variant">$18.00</div>
+<div class="col-span-2 text-right font-headline font-bold text-primary">$36.00</div>
+</div>
+</div>
+</div>
+<!-- Bento Actions -->
+<div class="grid grid-cols-2 gap-4">
+<button class="group flex flex-col justify-between p-6 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all text-left h-32">
+<span class="material-symbols-outlined text-primary text-3xl group-active:scale-90 transition-transform">content_cut</span>
+<span class="font-headline font-bold text-lg text-primary">Split Bill</span>
+</button>
+<button class="group flex flex-col justify-between p-6 rounded-xl bg-secondary-container hover:bg-secondary-fixed transition-all text-left h-32">
+<span class="material-symbols-outlined text-primary text-3xl group-active:scale-90 transition-transform">sell</span>
+<span class="font-headline font-bold text-lg text-primary">Apply Discount</span>
+</button>
+</div>
+</section>
+<!-- Right Column: Payment & Summary -->
+<aside class="w-full md:w-96 mt-8 md:mt-0">
+<div class="sticky top-24 space-y-6">
+<!-- Summary Card -->
+<div class="bg-primary p-8 rounded-xl shadow-xl text-white">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-label opacity-70">Subtotal</span>
+<span class="font-body font-medium">$114.50</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label opacity-70">Tax (8.5%)</span>
+<span class="font-body font-medium">$9.73</span>
+</div>
+<div class="pt-4 border-t border-white/10 flex justify-between items-center">
+<span class="font-headline font-bold text-lg">Grand Total</span>
+<span class="font-headline font-extrabold text-3xl tracking-tight">$124.23</span>
+</div>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<p class="font-headline font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-4">Payment Method</p>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-lowest border-2 border-primary ring-2 ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-label text-[10px] font-bold uppercase">Card</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-lowest hover:border-outline transition-all group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">payments</span>
+<span class="font-label text-[10px] font-bold uppercase text-on-surface-variant">Cash</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-lowest hover:border-outline transition-all group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">contactless</span>
+<span class="font-label text-[10px] font-bold uppercase text-on-surface-variant">Digital</span>
+</button>
+</div>
+<!-- Final Action -->
+<button class="w-full mt-6 h-16 rounded-xl bg-gradient-to-r from-primary to-primary-container text-white font-headline font-extrabold text-lg flex items-center justify-center gap-3 shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+                        Process Payment
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Promotion Card -->
+<div class="relative overflow-hidden rounded-xl h-40 group cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="modern luxury restaurant dining area with architectural lighting and dark teal accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnZAcdCTuZ5BLjHKDDeH5BjdLyos2BDRuvVyiV2PaNDlMltpMxp_7HsfCld3pF2GzfMfWbhCayfVoiKgfz0OOh2oHWdzM2mWOo4lR9DHrsozDBX28VdImxGqUfsEe468BqSbqO1asspFMOSXE0p8mhWJ15B5QqTxpV9tDEjFMrXg-euhUfVlq8tK_G8y5wh14V4w_-wtXwQIDjLbeq4LpUFW-w2plKymo6dk5cLw-YcTDzWT9c69_rc_JXnTR8F0l6l-6mgmnCd6RI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-6">
+<p class="text-white/80 text-xs font-bold uppercase tracking-widest">Loyalty Reward</p>
+<h3 class="text-white font-headline font-bold text-lg leading-tight">Member gets 10% off on drinks</h3>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-white dark:bg-slate-950 shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-xl z-50">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90">
+<span class="material-symbols-outlined">table_restaurant</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Tables</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-900 dark:text-teal-100 rounded-xl px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Invoices</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-inter text-xs font-semibold uppercase tracking-wider">Staff</span>
+</div>
+</nav>
+<!-- FAB Suppression: Since this is an Invoice screen (transactional), FAB is suppressed per the Shell Visibility Rule -->
+</body></html>

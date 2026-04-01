@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Management | The Kinetic Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3f484c",
+            "secondary-fixed": "#d4e6e9",
+            "secondary-fixed-dim": "#b9cacd",
+            "surface-container-low": "#f2f4f4",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#84d4d3",
+            "surface-tint": "#18667d",
+            "on-primary-container": "#8fd2ec",
+            "background": "#f8faf9",
+            "secondary": "#516164",
+            "on-surface": "#191c1c",
+            "tertiary": "#004545",
+            "primary-fixed": "#b7eaff",
+            "surface-variant": "#e1e3e2",
+            "inverse-surface": "#2e3131",
+            "on-tertiary-container": "#86d6d5",
+            "on-secondary-container": "#57676a",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#8dd0e9",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#002020",
+            "outline": "#70787d",
+            "inverse-primary": "#8dd0e9",
+            "surface-container": "#eceeee",
+            "on-secondary-fixed": "#0e1e21",
+            "surface-dim": "#d8dada",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#005e5e",
+            "on-background": "#191c1c",
+            "secondary-container": "#d4e6e9",
+            "surface-bright": "#f8faf9",
+            "primary": "#004354",
+            "on-secondary-fixed-variant": "#3a494c",
+            "inverse-on-surface": "#eff1f1",
+            "tertiary-fixed": "#a0f0f0",
+            "primary-container": "#005c72",
+            "outline-variant": "#bfc8cc",
+            "on-primary-fixed": "#001f28",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e1e3e2",
+            "on-primary-fixed-variant": "#004e61",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "surface": "#f8faf9"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-manrope { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .glass-effect { backdrop-filter: blur(16px); }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24 md:pb-0 md:pl-72">
+<!-- Navigation Drawer (Shared Component) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-72 flex-col pt-8 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-lg shadow-2xl shadow-slate-900/10 rounded-r-2xl z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<div>
+<h2 class="text-teal-900 dark:text-teal-100 font-bold font-inter text-sm">Admin Panel</h2>
+<p class="text-xs text-on-surface-variant">Main Floor</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-300 mx-2 my-1 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-transform duration-300 ease-out rounded-lg font-inter font-medium text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+        Settings
+      </a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-300 mx-2 my-1 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-transform duration-300 ease-out rounded-lg font-inter font-medium text-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+        Reports
+      </a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-300 mx-2 my-1 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-transform duration-300 ease-out rounded-lg font-inter font-medium text-sm" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+        Inventory
+      </a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-300 mx-2 my-1 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-transform duration-300 ease-out rounded-lg font-inter font-medium text-sm" href="#">
+<span class="material-symbols-outlined">print</span>
+        Hardware
+      </a>
+</nav>
+<div class="p-6 mt-auto border-t border-outline-variant/10">
+<p class="text-[10px] text-on-surface-variant tracking-widest uppercase">v2.4.1</p>
+</div>
+</aside>
+<!-- Top AppBar (Shared Component) -->
+<header class="w-full top-0 sticky z-40 bg-slate-50 dark:bg-slate-900 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" data-alt="Professional headshot of a smiling male manager in a modern office setting, warm sunlight, shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrQR0nsCAsdi4sua_MKXR6n4C3pN9Gl5ztLMLGzmfd9s1z-Ndp5UTMle6nvTyUkqf--TQTmaUgBCj8n-rxSThSvXBt9kPzjaXoQnHX0kVN8aMAJaI8hMVWt9H2ipLwMDhiSZgK0aiG1ZDCVe5wq7unw2w57Mr1Pzf0CyHQl9YmySvOfyh09kTo2qrtk0pPDh8-o0yFcbsfv2blu9WYhed6X5a7CqQOg2ZYteYvRtSfo6jqSso_6Lvy9t0dpQAQbIizUvjKEmYsn8za"/>
+<h1 class="text-teal-900 dark:text-teal-100 font-manrope font-extrabold text-xl tracking-tight">The Kinetic Atelier</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-teal-900 dark:text-teal-100 hover:bg-slate-200/50 transition-colors active:opacity-80 scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto p-6 md:p-10">
+<!-- Section Header & Search Bar -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-1">
+<h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">Staff Management</h2>
+<p class="font-body text-on-surface-variant">Oversee real-time floor activity and employee performance.</p>
+</div>
+<div class="relative w-full md:w-96 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary/20 font-body text-sm placeholder:text-outline transition-all" placeholder="Search staff members..." type="text"/>
+</div>
+</div>
+<!-- Quick Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm hover:shadow-md transition-shadow">
+<p class="text-xs font-semibold text-outline uppercase tracking-wider mb-2">Total Clocked In</p>
+<p class="text-3xl font-headline font-bold text-primary">12</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm hover:shadow-md transition-shadow border-l-4 border-tertiary">
+<p class="text-xs font-semibold text-outline uppercase tracking-wider mb-2">Active Orders</p>
+<p class="text-3xl font-headline font-bold text-tertiary">24</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm hover:shadow-md transition-shadow">
+<p class="text-xs font-semibold text-outline uppercase tracking-wider mb-2">Current Sales</p>
+<p class="text-3xl font-headline font-bold text-on-surface">$4,281.50</p>
+</div>
+<div class="bg-primary-container p-6 rounded-xl border-none shadow-sm flex flex-col justify-between">
+<p class="text-xs font-semibold text-on-primary-container uppercase tracking-wider">Labor Cost</p>
+<div class="flex items-end justify-between">
+<p class="text-3xl font-headline font-bold text-white">14.2%</p>
+<span class="material-symbols-outlined text-white/50">trending_down</span>
+</div>
+</div>
+</div>
+<!-- Employee List Section -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<div class="px-8 py-4 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline font-bold text-lg text-primary">Current Staff</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-primary hover:bg-surface-container-high rounded-full transition-colors">Filters</button>
+<button class="px-4 py-2 text-xs font-bold uppercase tracking-widest bg-primary text-white rounded-full hover:bg-primary-container transition-colors">Add Staff</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Employee Row 1: Manager -->
+<div class="flex flex-col lg:flex-row lg:items-center p-6 lg:px-8 hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative">
+<img alt="Staff profile" class="w-14 h-14 rounded-full object-cover" data-alt="Close-up portrait of a professional woman with a warm expression, wearing a stylish blazer, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASAX4cJ4AIcAfrIbg3qzFTqJEmHtCd4TXawhhHqVr40X-FjmJ4lQ5YvdPlrZxq7C7tiWT7lH1f_QNT2eZX0YS2D5zB-CY1EhlBnXubvdokOesaoDnPwQiKgExWaQ-1HcXBs1amPw-XNeYPj5bDZpJM_yZ5xb4W6QpQ4Qc9OwsXTLBuocOnfHET2uakC00b8pf8G6JwZcTxnNWvKOIU3Idi7Oe4bHTsYZQajoA9A0LhyYUInkZX8ys8A9RWSod6sJKi-jsma9IrGA7d"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary-fixed-dim border-4 border-surface-container-low rounded-full"></div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Elena Rodriguez</h4>
+<p class="text-sm font-medium text-primary">Floor Manager</p>
+</div>
+</div>
+<div class="mt-4 lg:mt-0 grid grid-cols-2 md:grid-cols-4 gap-8 lg:flex lg:gap-12 lg:items-center">
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container text-on-tertiary-container">
+                Clocked In • 8:45 AM
+              </span>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Sales</p>
+<p class="font-manrope font-bold text-on-surface">$1,240.00</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active</p>
+<p class="font-manrope font-bold text-on-surface">0 Orders</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary hover:bg-primary-container/10 rounded-full transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-xl text-xs font-bold uppercase transition-all hover:bg-error-container hover:text-on-error-container">
+                Clock Out
+              </button>
+</div>
+</div>
+</div>
+<!-- Employee Row 2: Server -->
+<div class="flex flex-col lg:flex-row lg:items-center p-6 lg:px-8 hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative">
+<img alt="Staff profile" class="w-14 h-14 rounded-full object-cover" data-alt="Candid portrait of a young man with curly hair in a casual restaurant setting, natural window light, cinematic feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVtOLgh53uy6Sqwm5tuCruC4K9r3D0TOU356j6QuPKTUZ-1_cXWyCn8N_SUnVKWBvmoqXn2TJIu1TyMhaw4_sA0ddBR48nvpbkV6qjSPzOSpn-JyEvK8EvtOuDYCoGjvIHGy4YXjHz4EkXCDD2o2C7MvfqCjmgA5gzT3mlj9it1rXHZyRJcaudzp0UZzs6xmtlDN_4kSvj0kPwpGt7GcaDdrvulfeTJvKvUya_ClhdnrbyK47-W71Mik0vZrna7oZucGrxy2Fh15k0"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary-fixed-dim border-4 border-surface-container-low rounded-full"></div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Marcus Chen</h4>
+<p class="text-sm font-medium text-secondary">Senior Server</p>
+</div>
+</div>
+<div class="mt-4 lg:mt-0 grid grid-cols-2 md:grid-cols-4 gap-8 lg:flex lg:gap-12 lg:items-center">
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container text-on-tertiary-container">
+                Clocked In • 11:30 AM
+              </span>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Sales</p>
+<p class="font-manrope font-bold text-on-surface">$842.15</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active</p>
+<p class="font-manrope font-bold text-primary">6 Orders</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary hover:bg-primary-container/10 rounded-full transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-xl text-xs font-bold uppercase transition-all">
+                Clock Out
+              </button>
+</div>
+</div>
+</div>
+<!-- Employee Row 3: Host -->
+<div class="flex flex-col lg:flex-row lg:items-center p-6 lg:px-8 hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative">
+<img alt="Staff profile" class="w-14 h-14 rounded-full object-cover opacity-60 grayscale" data-alt="Portrait of a joyful woman with dark hair in a bright cafe, bokeh background, vibrant yet professional vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCugLT5wg3JJJ6scuiRycU2WmFLzELfzse1ezLu4qHTJunq_dexcODud7f3cemRHoWftP5aMF2SSC71OhSnuH422su1fE4epWQ0NutRiVQj9Y5zyR3qXmxm9rS9UvsRzAFFiovYYCIW5DYCvjlgPhUoE2Gltz7D4hJ0GKq4WGx2R5vIlR4ZQBQm4nojtBat3gWiuJ2BPPu-5dZ4EWBDOyxRrvJrEk5Rq2bZZk583P1AsOtAGHSSXkhqZzCgDgNyWy-0IIbSm8G7Oacf"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-outline-variant border-4 border-surface-container-low rounded-full"></div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-outline text-base">Sarah Miller</h4>
+<p class="text-sm font-medium text-outline">Lead Host</p>
+</div>
+</div>
+<div class="mt-4 lg:mt-0 grid grid-cols-2 md:grid-cols-4 gap-8 lg:flex lg:gap-12 lg:items-center">
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-highest text-on-surface-variant">
+                Clocked Out
+              </span>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Sales</p>
+<p class="font-manrope font-bold text-outline">$0.00</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active</p>
+<p class="font-manrope font-bold text-outline">--</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary hover:bg-primary-container/10 rounded-full transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="px-4 py-2 bg-primary text-white rounded-xl text-xs font-bold uppercase transition-all shadow-md hover:scale-105 active:scale-95">
+                Clock In
+              </button>
+</div>
+</div>
+</div>
+<!-- Employee Row 4: Server -->
+<div class="flex flex-col lg:flex-row lg:items-center p-6 lg:px-8 hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative">
+<img alt="Staff profile" class="w-14 h-14 rounded-full object-cover" data-alt="Close-up of a stylish man with a short beard, wearing a linen shirt, outdoors in soft evening light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD4poS0E5L9GW6mT8B-UlXUxhYdnwRIOSWiaPTODkN2QSqn5QE_Xs8brvZ8q6yMkm8YsOjt0cpPGGKWNf-DrtPHVtBA-tfqTMtzr_GSAZL3jCPyko8pc7ZnqPOML5MOLEFhRdgFddmdy1RA-a9KXOALZVqu1P9GcanYqaQyyhfk2PCWvsnUfiyJ_9KcdzR28cCYDcAInqHgYlMLecLmM8Mi69ZT5h9WGe3xclTvwvX_I5zeyjVj_iAgGwbfZTKizYJ5dCCGOdPGfrk"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary-fixed-dim border-4 border-surface-container-low rounded-full"></div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-base">Julian Vane</h4>
+<p class="text-sm font-medium text-secondary">Server</p>
+</div>
+</div>
+<div class="mt-4 lg:mt-0 grid grid-cols-2 md:grid-cols-4 gap-8 lg:flex lg:gap-12 lg:items-center">
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container text-on-tertiary-container">
+                Clocked In • 10:15 AM
+              </span>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Sales</p>
+<p class="font-manrope font-bold text-on-surface">$512.20</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Active</p>
+<p class="font-manrope font-bold text-primary">3 Orders</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary hover:bg-primary-container/10 rounded-full transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-xl text-xs font-bold uppercase transition-all">
+                Clock Out
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav (Mobile Only Shared Component) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-xl z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90 font-inter text-xs font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+      Dashboard
+    </a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90 font-inter text-xs font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="table_restaurant">table_restaurant</span>
+      Tables
+    </a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90 font-inter text-xs font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+      Sales
+    </a>
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-900 dark:text-teal-100 rounded-xl px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90 font-inter text-xs font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+      Employees
+    </a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 transition-all duration-200 ease-in-out transform active:scale-90 font-inter text-xs font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+      Invoices
+    </a>
+</nav>
+</body></html>
